@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-uba_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-uba_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-uba_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    command: uvicorn uba.api:app --host 0.0.0.0 --port 8000
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-uba_user}:${POSTGRES_PASSWORD:-uba_pass}@postgres:5432/${POSTGRES_DB:-uba_db}
+      PSEUDONYM_SECRET: ${PSEUDONYM_SECRET:-change-me}
+      JWT_SECRET: ${JWT_SECRET:-change-me}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+
+  dashboard:
+    build: .
+    command: streamlit run src/uba/dashboard.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
