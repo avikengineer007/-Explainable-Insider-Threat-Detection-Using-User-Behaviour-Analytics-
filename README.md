@@ -1,0 +1,2 @@
+# -Explainable-Insider-Threat-Detection-Using-User-Behaviour-Analytics-
+Explainable insider threat detection using User Behaviour Analytics on synthetic CMU CERT r4.2 logs. Ranks suspicious users with statistical, unsupervised, sequence, and LightGBM models, explains alerts via SHAP, reconstruction error, baselines, and MITRE ATT&amp;CK, and serves a pseudonymised FastAPI + PostgreSQL + Streamlit analyst dashboard.
